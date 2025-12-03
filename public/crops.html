@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crops</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg-1: #f6f9ff;
+      --accent-1: #2b8aef;
+      --accent-2: #6d28d9;
+      --card-bg: #ffffff;
+      --muted: #6b7280;
+      --danger: #ef4444;
+      --success: #16a34a;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg, var(--bg-1) 0%, #eef2ff 100%);
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 16px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      color: var(--accent-2);
+      font-weight: 600;
+      background: transparent;
+      transition: all 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(109, 40, 217, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .section {
+      background: var(--card-bg);
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      font-size: 18px;
+      margin: 0 0 16px 0;
+      color: #0f172a;
+    }
+
+    .form-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    input, select {
+      padding: 10px 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.18s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(43, 138, 239, 0.1);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 16px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(43, 138, 239, 0.3);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    button.delete-btn {
+      background: var(--danger);
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    button.delete-btn:hover {
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    thead {
+      background: #f3f4f6;
+    }
+
+    th {
+      padding: 12px;
+      text-align: left;
+      font-weight: 700;
+      color: #374151;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+
+    tbody tr:hover {
+      background: #f9fafb;
+    }
+
+    .action-cell {
+      display: flex;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .form-group {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      th, td {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌱 Crops</h1>
+      <div class="nav-links">
+        <a href="index.html">← Home</a>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>Add New Crop</h2>
+      <form action="/crops" method="POST">
+        <div class="form-group">
+          <input type="text" name="name" placeholder="Crop Name" required>
+          <input type="text" name="variety" placeholder="Variety" required>
+          <input type="date" name="planting_date" placeholder="Planting Date" required>
+          <input type="date" name="harvest_date" placeholder="Harvest Date" required>
+          <input type="number" name="farmer_id" placeholder="Farmer ID" required>
+        </div>
+        <div class="btn-group">
+          <button type="submit">Add Crop</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section">
+      <h2>Crop List</h2>
+      <div class="btn-group">
+        <button class="btn-secondary" onclick="loadCrops()">Refresh</button>
+      </div>
+      <table id="cropsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Variety</th>
+            <th>Planting</th>
+            <th>Harvest</th>
+            <th>Farmer ID</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+    </section>
+  </div>
+
+  <script>
+    function loadCrops() {
+      fetch('/crops')
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.querySelector('#cropsTable tbody');
+          tbody.innerHTML = '';
+          data.forEach(c => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${c.id}</td>
+              <td>${c.name || ''}</td>
+              <td>${c.variety || ''}</td>
+              <td>${c.planting_date || ''}</td>
+              <td>${c.harvest_date || ''}</td>
+              <td>${c.farmer_id}</td>
+              <td><button class="delete-btn" onclick="deleteCrop(${c.id})">Delete</button></td>
+            `;
+            tbody.appendChild(tr);
+          });
+        });
+    }
+
+    function deleteCrop(id) {
+      if (!confirm('Delete this crop?')) return;
+      fetch('/crops/' + id, { method: 'DELETE' })
+        .then(() => loadCrops());
+    }
+
+    window.onload = loadCrops;
+  </script>
+</body>
+</html>

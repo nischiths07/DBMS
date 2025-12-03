@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+      --bg-1: #f6f9ff;
+      --accent-1: #2b8aef;
+      --accent-2: #6d28d9;
+      --card-bg: #ffffff;
+      --muted: #6b7280;
+      --success: #16a34a;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg, var(--bg-1) 0%, #eef2ff 100%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:40px auto;
+      padding:20px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo{
+      width:56px;
+      height:56px;
+      background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      box-shadow:0 6px 18px rgba(45, 35, 100, 0.12);
+    }
+
+    h1{font-size:20px;margin:0}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+    nav.top-nav{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    nav.top-nav a{
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:8px;
+      color:var(--accent-2);
+      font-weight:600;
+      background:transparent;
+      transition:all .18s ease;
+    }
+
+    nav.top-nav a:hover{background:rgba(109,40,217,0.06);transform:translateY(-2px)}
+
+    .hero{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      background:linear-gradient(90deg,rgba(43,138,239,0.08),rgba(109,40,217,0.06));
+      padding:18px;
+      border-radius:12px;
+      margin-bottom:22px;
+    }
+
+    .hero .title{font-size:18px;font-weight:700}
+    .hero .subtitle{color:var(--muted);font-size:13px;margin-top:6px}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:18px;
+    }
+
+    .card{
+      background:var(--card-bg);
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      transition:transform .16s ease,box-shadow .16s ease;
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,23,42,0.12)}
+
+    .card .icon{
+      width:44px;height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
+    }
+
+    .card .title{font-weight:700}
+    .card .desc{color:var(--muted);font-size:13px}
+
+    .footer{margin-top:28px;padding:12px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media (max-width:520px){
+      header{flex-direction:column;align-items:flex-start}
+      .hero{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">FM</div>
+        <div>
+          <h1>Farm Management</h1>
+          <p class="lead">Manage farmers, crops, resources, expenses, and incomes</p>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="login.html">Logout</a>
+      </nav>
+    </header>
+
+    
+    <main class="grid" role="main">
+      <a class="card" href="farmers.html">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="icon" style="background:linear-gradient(135deg,#34d399,#10b981)">👩‍🌾</div>
+          <div>
+            <div class="title">Farmers</div>
+            <div class="desc">View and manage registered farmers.</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="crops.html">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="icon" style="background:linear-gradient(135deg,#60a5fa,#3b82f6)">🌱</div>
+          <div>
+            <div class="title">Crops</div>
+            <div class="desc">Add and track crop information and schedules.</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="resources.html">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="icon" style="background:linear-gradient(135deg,#f59e0b,#f97316)">🧰</div>
+          <div>
+            <div class="title">Resources</div>
+            <div class="desc">Manage tools, seeds, and materials.</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="expenses.html">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="icon" style="background:linear-gradient(135deg,#ef4444,#f97316)">💸</div>
+          <div>
+            <div class="title">Expenses</div>
+            <div class="desc">Record and analyze expenses.</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="incomes.html">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="icon" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)">💰</div>
+          <div>
+            <div class="title">Incomes</div>
+            <div class="desc">Track revenues from sales and services.</div>
+          </div>
+        </div>
+      </a>
+    </main>
+
+    <div class="footer">© <strong>Farm Management</strong></div>
+  </div>
+</body>
+</html>
