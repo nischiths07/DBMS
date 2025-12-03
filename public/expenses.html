@@ -239,6 +239,24 @@
         <tbody></tbody>
       </table>
     </section>
+
+    <section class="section">
+      <h2>Expense Summary</h2>
+      <div class="btn-group">
+        <button class="btn-secondary" onclick="loadExpenseSummary()">Show Summary</button>
+      </div>
+      <table id="expenseSummaryTable">
+        <thead>
+          <tr>
+            <th>Farmer ID</th>
+            <th>Total Amount</th>
+            <th>Expense Count</th>
+            <th>Last Expense Date</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
   </div>
 
   <script>
@@ -268,6 +286,25 @@
       if (!confirm('Delete this expense?')) return;
       fetch('/expenses/' + id, { method: 'DELETE' })
         .then(() => loadExpenses());
+    }
+
+    function loadExpenseSummary() {
+      fetch('/expense-summary')
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.querySelector('#expenseSummaryTable tbody');
+          tbody.innerHTML = '';
+          data.forEach(s => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${s.farmer_id}</td>
+              <td>${s.total_amount}</td>
+              <td>${s.expense_count}</td>
+              <td>${s.last_expense_date}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        });
     }
 
     window.onload = loadExpenses;

@@ -246,6 +246,26 @@ app.delete('/expenses/:id', (req, res) => {
   });
 });
 
+// Get expense summary
+app.get('/expense-summary', (req, res) => {
+  const sql = `
+    SELECT
+      farmer_id,
+      SUM(amount) AS total_amount,
+      COUNT(*) AS expense_count,
+      MAX(\`date\`) AS last_expense_date
+    FROM expenses
+    GROUP BY farmer_id
+  `;
+  db.query(sql, (err, rows) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).send('Error fetching expense summary');
+    }
+    res.json(rows);
+  });
+});
+
 
 /* ========== INCOMES ========== */
 
